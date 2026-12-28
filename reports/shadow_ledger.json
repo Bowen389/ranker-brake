@@ -4,20 +4,20 @@
   "threshold_pct": 0.0,
   "open_positions": [
     {
-      "sig_date": "2026-12-24",
-      "buy_date": "2026-12-25",
-      "code": "002472",
-      "name": "双环传动",
-      "engine_key": "ortho.g3",
-      "lead_engine": "G3 单独运行",
+      "sig_date": "2026-12-25",
+      "buy_date": "2026-12-28",
+      "code": "002882",
+      "name": "金龙羽",
+      "engine_key": "ortho.b2",
+      "lead_engine": "23-B2+ 复权首板N1",
       "lead_source": "ortho",
-      "lead_family": "F_REBOUND",
-      "lead_family_cn": "强势反包",
-      "score": 88.0,
-      "close_sig": 56.9,
-      "buy_px": 58.8,
-      "gap_pct": 3.34,
-      "max_ext": 5,
+      "lead_family": "F_LOW_N1",
+      "lead_family_cn": "低位首板N1",
+      "score": 85.2,
+      "close_sig": 21.02,
+      "buy_px": 21.17,
+      "gap_pct": 0.71,
+      "max_ext": 4,
       "real_executed": false
     }
   ],
@@ -2253,7 +2253,25 @@
       "ext": 0,
       "ret_pct": -10.69,
       "real_executed": false
+    },
+    {
+      "sig_date": "2026-12-24",
+      "buy_date": "2026-12-25",
+      "sell_date": "2026-12-28",
+      "code": "002472",
+      "name": "双环传动",
+      "engine_key": "ortho.g3",
+      "lead_engine": "G3 单独运行",
+      "lead_source": "ortho",
+      "lead_family": "F_REBOUND",
+      "score": 88.0,
+      "gap_pct": 3.34,
+      "buy_px": 58.8,
+      "sell_px": 55.56,
+      "ext": 0,
+      "ret_pct": -5.8,
+      "real_executed": false
     }
   ],
-  "last_settled_date": "2026-12-25"
+  "last_settled_date": "2026-12-28"
 }
