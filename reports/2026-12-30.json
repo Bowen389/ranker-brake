@@ -1,0 +1,784 @@
+{
+  "schema": 1,
+  "date": "2026-12-30",
+  "next_session": "2026-12-31",
+  "generated_at": "2026-12-30T18:21:25+08:00",
+  "complete": true,
+  "ready_sources": 5,
+  "total_sources": 5,
+  "sources": {
+    "ortho": {
+      "ok": true,
+      "detail": "已就绪"
+    },
+    "V1125": {
+      "ok": true,
+      "detail": "已就绪"
+    },
+    "alpha-quant-hub": {
+      "ok": true,
+      "detail": "已就绪"
+    },
+    "daily-master-quant": {
+      "ok": true,
+      "detail": "已就绪"
+    },
+    "top": {
+      "ok": true,
+      "detail": "已就绪"
+    }
+  },
+  "macro": {
+    "regime": "R4_BEAR",
+    "regime_label": "R4 大小盘双弱防守市 (HS300<MA20 且 ZZ1000<MA20)",
+    "hs300_close": 3950.52,
+    "hs300_ma20": 3975.63,
+    "zz1000_close": 5879.39,
+    "zz1000_ma20": 6098.4,
+    "quadrant": "Q4"
+  },
+  "brake": {
+    "status": "SLEEP",
+    "is_sleeping": true,
+    "badge": "🔴 策略休眠（实盘空仓 0%）",
+    "instruction": "今日实盘 **空仓观望、不下单**；以下候选仅记入虚拟纸面账本用于监测重启信号。",
+    "window_size": 10,
+    "sample_count": 10,
+    "total_closed": 127,
+    "avg_ret_pct": -2.07,
+    "win_rate_pct": 30.0,
+    "trailing_trades": [
+      {
+        "sig_date": "2026-12-11",
+        "buy_date": "2026-12-14",
+        "sell_date": "2026-12-15",
+        "code": "601086",
+        "name": "国芳集团",
+        "engine_key": "ortho.b2",
+        "lead_engine": "23-B2+ 复权首板N1",
+        "lead_source": "ortho",
+        "lead_family": "F_LOW_N1",
+        "score": 84.0,
+        "gap_pct": -0.26,
+        "buy_px": 11.32,
+        "sell_px": 11.81,
+        "ext": 0,
+        "ret_pct": 4.01,
+        "real_executed": false
+      },
+      {
+        "sig_date": "2026-12-14",
+        "buy_date": "2026-12-15",
+        "sell_date": "2026-12-16",
+        "code": "002086",
+        "name": "东方海洋",
+        "engine_key": "dmq.n3_38",
+        "lead_engine": "38-N3 零卖出机构",
+        "lead_source": "daily-master-quant",
+        "lead_family": "F_LHB_INST",
+        "score": 90.0,
+        "gap_pct": 1.82,
+        "buy_px": 6.7,
+        "sell_px": 6.98,
+        "ext": 0,
+        "ret_pct": 3.86,
+        "real_executed": false
+      },
+      {
+        "sig_date": "2026-12-14",
+        "buy_date": "2026-12-15",
+        "sell_date": "2026-12-16",
+        "code": "002248",
+        "name": "华东数控",
+        "engine_key": "ortho.g3",
+        "lead_engine": "G3 单独运行",
+        "lead_source": "ortho",
+        "lead_family": "F_REBOUND",
+        "score": 86.0,
+        "gap_pct": 0.0,
+        "buy_px": 10.26,
+        "sell_px": 9.71,
+        "ext": 0,
+        "ret_pct": -5.65,
+        "real_executed": false
+      },
+      {
+        "sig_date": "2026-12-17",
+        "buy_date": "2026-12-18",
+        "sell_date": "2026-12-21",
+        "code": "002969",
+        "name": "嘉美包装",
+        "engine_key": "ortho.b2",
+        "lead_engine": "23-B2+ 复权首板N1",
+        "lead_source": "ortho",
+        "lead_family": "F_LOW_N1",
+        "score": 84.0,
+        "gap_pct": 1.58,
+        "buy_px": 9.0,
+        "sell_px": 8.91,
+        "ext": 0,
+        "ret_pct": -1.3,
+        "real_executed": false
+      },
+      {
+        "sig_date": "2026-12-18",
+        "buy_date": "2026-12-21",
+        "sell_date": "2026-12-22",
+        "code": "000635",
+        "name": "英力特",
+        "engine_key": "ortho.b2",
+        "lead_engine": "23-B2+ 复权首板N1",
+        "lead_source": "ortho",
+        "lead_family": "F_LOW_N1",
+        "score": 84.0,
+        "gap_pct": -2.9,
+        "buy_px": 7.03,
+        "sell_px": 6.78,
+        "ext": 0,
+        "ret_pct": -3.85,
+        "real_executed": false
+      },
+      {
+        "sig_date": "2026-12-18",
+        "buy_date": "2026-12-21",
+        "sell_date": "2026-12-22",
+        "code": "002031",
+        "name": "巨轮智能",
+        "engine_key": "ortho.g3",
+        "lead_engine": "G3 单独运行",
+        "lead_source": "ortho",
+        "lead_family": "F_REBOUND",
+        "score": 86.0,
+        "gap_pct": -4.31,
+        "buy_px": 5.33,
+        "sell_px": 5.36,
+        "ext": 0,
+        "ret_pct": 0.26,
+        "real_executed": false
+      },
+      {
+        "sig_date": "2026-12-21",
+        "buy_date": "2026-12-22",
+        "sell_date": "2026-12-23",
+        "code": "000066",
+        "name": "中国长城",
+        "engine_key": "ortho.core",
+        "lead_engine": "Core-Rebound",
+        "lead_source": "ortho",
+        "lead_family": "F_REBOUND",
+        "score": 84.0,
+        "gap_pct": 4.58,
+        "buy_px": 14.4,
+        "sell_px": 12.9,
+        "ext": 0,
+        "ret_pct": -10.69,
+        "real_executed": false
+      },
+      {
+        "sig_date": "2026-12-24",
+        "buy_date": "2026-12-25",
+        "sell_date": "2026-12-28",
+        "code": "002472",
+        "name": "双环传动",
+        "engine_key": "ortho.g3",
+        "lead_engine": "G3 单独运行",
+        "lead_source": "ortho",
+        "lead_family": "F_REBOUND",
+        "score": 88.0,
+        "gap_pct": 3.34,
+        "buy_px": 58.8,
+        "sell_px": 55.56,
+        "ext": 0,
+        "ret_pct": -5.8,
+        "real_executed": false
+      },
+      {
+        "sig_date": "2026-12-25",
+        "buy_date": "2026-12-28",
+        "sell_date": "2026-12-29",
+        "code": "002882",
+        "name": "金龙羽",
+        "engine_key": "ortho.b2",
+        "lead_engine": "23-B2+ 复权首板N1",
+        "lead_source": "ortho",
+        "lead_family": "F_LOW_N1",
+        "score": 85.2,
+        "gap_pct": 0.71,
+        "buy_px": 21.17,
+        "sell_px": 21.0,
+        "ext": 0,
+        "ret_pct": -1.1,
+        "real_executed": false
+      },
+      {
+        "sig_date": "2026-12-28",
+        "buy_date": "2026-12-29",
+        "sell_date": "2026-12-30",
+        "code": "000555",
+        "name": "神州信息",
+        "engine_key": "ortho.g3",
+        "lead_engine": "G3 单独运行",
+        "lead_source": "ortho",
+        "lead_family": "F_REBOUND",
+        "score": 88.0,
+        "gap_pct": -0.71,
+        "buy_px": 14.04,
+        "sell_px": 14.02,
+        "ext": 0,
+        "ret_pct": -0.44,
+        "real_executed": false
+      }
+    ],
+    "needed_next_ret_pct": 24.71,
+    "restart_hint": "下一笔虚拟平仓后将滑出 `2026-12-14 国芳集团 (+4.01%)`，剩余 9 笔累计 `-24.71%`，预计还需 **2~3 笔**正向虚拟平仓把均值拉回 ≥ 0% 后重启。"
+  },
+  "open_shadow_count": 0,
+  "available_slots": 4,
+  "candidates": [
+    {
+      "code": "002812",
+      "name": "恩捷股份",
+      "ind": "橡胶和塑料制品业",
+      "board": "10cm",
+      "close": 43.29,
+      "close_cents": 4329,
+      "score": 93.3,
+      "lead_engine": "ortho.fore",
+      "lead_engine_name": "FORE-CM2",
+      "lead_source": "ortho",
+      "lead_family": "F_LOW_FB",
+      "lead_family_cn": "低炸板首板",
+      "lead_gap_text": "41.13~41.99",
+      "lead_low_cents": 4113,
+      "lead_high_cents": 4199,
+      "lead_exit_rule": "T+2收盘卖，涨停顺延≤3次",
+      "all_engines": [
+        "FORE-CM2",
+        "FB-Next 弱市首板"
+      ],
+      "n_families": 2,
+      "u1_score6": 0.2542,
+      "triggers": [
+        {
+          "engine_key": "ortho.fore",
+          "engine_name": "FORE-CM2",
+          "source": "ortho",
+          "family": "F_LOW_FB",
+          "family_cn": "低炸板首板",
+          "engine_score": 92.0,
+          "rank_in_engine": 1,
+          "low_cents": 4113,
+          "high_cents": 4199,
+          "gap_text": "41.13~41.99",
+          "tier": "C",
+          "sub_module": "C",
+          "amount": 1616024601.0,
+          "industry_peers": [],
+          "note": "C 低位低开 · 成交 16.16 亿 · 60 日位 28.8% · 5 日量比 3.01",
+          "exit_rule": "T+2收盘卖，涨停顺延≤3次"
+        },
+        {
+          "engine_key": "ortho.fb",
+          "engine_name": "FB-Next 弱市首板",
+          "source": "ortho",
+          "family": "F_WEAK_FB",
+          "family_cn": "弱市首板低开",
+          "engine_score": 68.1,
+          "rank_in_engine": 4,
+          "low_cents": 4113,
+          "high_cents": 4242,
+          "gap_text": "41.13~42.42",
+          "tier": "C1",
+          "sub_module": "",
+          "amount": 0.0,
+          "industry_peers": [],
+          "note": "C1 · 严格首板 · 60 日位置比 0.897 · 换手 4.66% · 乖离 +2.30%",
+          "exit_rule": "T+2收盘卖，涨停顺延≤5次"
+        }
+      ]
+    },
+    {
+      "code": "603876",
+      "name": "鼎胜新材",
+      "ind": "有色金属冶炼和压延加工业",
+      "board": "10cm",
+      "close": 12.27,
+      "close_cents": 1227,
+      "score": 92.5,
+      "lead_engine": "ortho.fore",
+      "lead_engine_name": "FORE-CM2",
+      "lead_source": "ortho",
+      "lead_family": "F_LOW_FB",
+      "lead_family_cn": "低炸板首板",
+      "lead_gap_text": "11.66~11.90",
+      "lead_low_cents": 1166,
+      "lead_high_cents": 1190,
+      "lead_exit_rule": "T+2收盘卖，涨停顺延≤3次",
+      "all_engines": [
+        "FORE-CM2",
+        "FB-Next 弱市首板"
+      ],
+      "n_families": 2,
+      "u1_score6": 0.2736,
+      "triggers": [
+        {
+          "engine_key": "ortho.fore",
+          "engine_name": "FORE-CM2",
+          "source": "ortho",
+          "family": "F_LOW_FB",
+          "family_cn": "低炸板首板",
+          "engine_score": 91.2,
+          "rank_in_engine": 2,
+          "low_cents": 1166,
+          "high_cents": 1190,
+          "gap_text": "11.66~11.90",
+          "tier": "C",
+          "sub_module": "C",
+          "amount": 553178537.0,
+          "industry_peers": [],
+          "note": "C 低位低开 · 成交 5.53 亿 · 60 日位 22.9% · 5 日量比 3.13",
+          "exit_rule": "T+2收盘卖，涨停顺延≤3次"
+        },
+        {
+          "engine_key": "ortho.fb",
+          "engine_name": "FB-Next 弱市首板",
+          "source": "ortho",
+          "family": "F_WEAK_FB",
+          "family_cn": "弱市首板低开",
+          "engine_score": 68.9,
+          "rank_in_engine": 3,
+          "low_cents": 1166,
+          "high_cents": 1202,
+          "gap_text": "11.66~12.02",
+          "tier": "C1",
+          "sub_module": "",
+          "amount": 0.0,
+          "industry_peers": [],
+          "note": "C1 · 严格首板 · 60 日位置比 0.893 · 换手 4.93% · 乖离 +1.70%",
+          "exit_rule": "T+2收盘卖，涨停顺延≤5次"
+        }
+      ]
+    },
+    {
+      "code": "002105",
+      "name": "信隆健康",
+      "ind": "铁路、船舶、航空航天和其他运输设备制造业",
+      "board": "10cm",
+      "close": 5.05,
+      "close_cents": 505,
+      "score": 92.4,
+      "lead_engine": "ortho.fore",
+      "lead_engine_name": "FORE-CM2",
+      "lead_source": "ortho",
+      "lead_family": "F_LOW_FB",
+      "lead_family_cn": "低炸板首板",
+      "lead_gap_text": "4.80~4.89",
+      "lead_low_cents": 480,
+      "lead_high_cents": 489,
+      "lead_exit_rule": "T+2收盘卖，涨停顺延≤3次",
+      "all_engines": [
+        "FORE-CM2",
+        "FB-Next 弱市首板"
+      ],
+      "n_families": 2,
+      "u1_score6": 0.5043,
+      "triggers": [
+        {
+          "engine_key": "ortho.fore",
+          "engine_name": "FORE-CM2",
+          "source": "ortho",
+          "family": "F_LOW_FB",
+          "family_cn": "低炸板首板",
+          "engine_score": 90.4,
+          "rank_in_engine": 3,
+          "low_cents": 480,
+          "high_cents": 489,
+          "gap_text": "4.80~4.89",
+          "tier": "C",
+          "sub_module": "C",
+          "amount": 114867871.0,
+          "industry_peers": [],
+          "note": "C 低位低开 · 成交 1.15 亿 · 60 日位 33.1% · 5 日量比 2.91",
+          "exit_rule": "T+2收盘卖，涨停顺延≤3次"
+        },
+        {
+          "engine_key": "ortho.fb",
+          "engine_name": "FB-Next 弱市首板",
+          "source": "ortho",
+          "family": "F_WEAK_FB",
+          "family_cn": "弱市首板低开",
+          "engine_score": 67.3,
+          "rank_in_engine": 5,
+          "low_cents": 480,
+          "high_cents": 494,
+          "gap_text": "4.80~4.94",
+          "tier": "C1",
+          "sub_module": "",
+          "amount": 0.0,
+          "industry_peers": [],
+          "note": "C1 · 严格首板 · 60 日位置比 0.912 · 换手 6.47% · 乖离 +3.62%",
+          "exit_rule": "T+2收盘卖，涨停顺延≤5次"
+        }
+      ]
+    },
+    {
+      "code": "002543",
+      "name": "万和电气",
+      "ind": "",
+      "board": "10cm",
+      "close": 6.57,
+      "close_cents": 657,
+      "score": 89.6,
+      "lead_engine": "ortho.fore",
+      "lead_engine_name": "FORE-CM2",
+      "lead_source": "ortho",
+      "lead_family": "F_LOW_FB",
+      "lead_family_cn": "低炸板首板",
+      "lead_gap_text": "6.25~6.37",
+      "lead_low_cents": 625,
+      "lead_high_cents": 637,
+      "lead_exit_rule": "T+2收盘卖，涨停顺延≤3次",
+      "all_engines": [
+        "FORE-CM2"
+      ],
+      "n_families": 1,
+      "u1_score6": null,
+      "triggers": [
+        {
+          "engine_key": "ortho.fore",
+          "engine_name": "FORE-CM2",
+          "source": "ortho",
+          "family": "F_LOW_FB",
+          "family_cn": "低炸板首板",
+          "engine_score": 89.6,
+          "rank_in_engine": 4,
+          "low_cents": 625,
+          "high_cents": 637,
+          "gap_text": "6.25~6.37",
+          "tier": "C",
+          "sub_module": "C",
+          "amount": 104398731.0,
+          "industry_peers": [],
+          "note": "C 低位低开 · 成交 1.04 亿 · 60 日位 30.2% · 5 日量比 2.69",
+          "exit_rule": "T+2收盘卖，涨停顺延≤3次"
+        }
+      ]
+    },
+    {
+      "code": "603906",
+      "name": "龙蟠科技",
+      "ind": "计算机、通信和其他电子设备制造业",
+      "board": "10cm",
+      "close": 17.05,
+      "close_cents": 1705,
+      "score": 88.0,
+      "lead_engine": "ortho.g3",
+      "lead_engine_name": "G3 单独运行",
+      "lead_source": "ortho",
+      "lead_family": "F_REBOUND",
+      "lead_family_cn": "强势反包",
+      "lead_gap_text": "15.36~18.75",
+      "lead_low_cents": 1536,
+      "lead_high_cents": 1875,
+      "lead_exit_rule": "T+2收盘卖，涨停顺延≤5次（本引擎最多在持1只）",
+      "all_engines": [
+        "G3 单独运行",
+        "Core-Rebound"
+      ],
+      "n_families": 1,
+      "u1_score6": null,
+      "triggers": [
+        {
+          "engine_key": "ortho.g3",
+          "engine_name": "G3 单独运行",
+          "source": "ortho",
+          "family": "F_REBOUND",
+          "family_cn": "强势反包",
+          "engine_score": 88.0,
+          "rank_in_engine": 1,
+          "low_cents": 1536,
+          "high_cents": 1875,
+          "gap_text": "15.36~18.75",
+          "tier": "A",
+          "sub_module": "",
+          "amount": 0.0,
+          "industry_peers": [],
+          "note": "A 池 · 3 分 · 前 20 日均额 5.24 亿",
+          "exit_rule": "T+2收盘卖，涨停顺延≤5次（本引擎最多在持1只）"
+        },
+        {
+          "engine_key": "ortho.core",
+          "engine_name": "Core-Rebound",
+          "source": "ortho",
+          "family": "F_REBOUND",
+          "family_cn": "强势反包",
+          "engine_score": 82.0,
+          "rank_in_engine": 1,
+          "low_cents": 1620,
+          "high_cents": 1807,
+          "gap_text": "16.20~18.07",
+          "tier": "",
+          "sub_module": "",
+          "amount": 0.0,
+          "industry_peers": [],
+          "note": "均额 5.24 亿 · 换手 17.98%",
+          "exit_rule": "T+2收盘卖，涨停顺延≤5次"
+        }
+      ]
+    },
+    {
+      "code": "002378",
+      "name": "章源钨业",
+      "ind": "有色金属冶炼和压延加工业",
+      "board": "10cm",
+      "close": 16.7,
+      "close_cents": 1670,
+      "score": 87.6,
+      "lead_engine": "ortho.b2",
+      "lead_engine_name": "23-B2+ 复权首板N1",
+      "lead_source": "ortho",
+      "lead_family": "F_LOW_N1",
+      "lead_family_cn": "低位首板N1",
+      "lead_gap_text": "15.87~17.03",
+      "lead_low_cents": 1587,
+      "lead_high_cents": 1703,
+      "lead_exit_rule": "T+2收盘卖，涨停顺延≤4次",
+      "all_engines": [
+        "23-B2+ 复权首板N1",
+        "FB-Next 弱市首板"
+      ],
+      "n_families": 2,
+      "u1_score6": 0.3652,
+      "triggers": [
+        {
+          "engine_key": "ortho.b2",
+          "engine_name": "23-B2+ 复权首板N1",
+          "source": "ortho",
+          "family": "F_LOW_N1",
+          "family_cn": "低位首板N1",
+          "engine_score": 86.0,
+          "rank_in_engine": 1,
+          "low_cents": 1587,
+          "high_cents": 1703,
+          "gap_text": "15.87~17.03",
+          "tier": "",
+          "sub_module": "",
+          "amount": 0.0,
+          "industry_peers": [],
+          "note": "97.8 分 · 60 日位 10.4% · 量比 1.65 · 均价涨 5.20% · 成交 7.27 亿",
+          "exit_rule": "T+2收盘卖，涨停顺延≤4次"
+        },
+        {
+          "engine_key": "ortho.fb",
+          "engine_name": "FB-Next 弱市首板",
+          "source": "ortho",
+          "family": "F_WEAK_FB",
+          "family_cn": "弱市首板低开",
+          "engine_score": 66.5,
+          "rank_in_engine": 6,
+          "low_cents": 1587,
+          "high_cents": 1636,
+          "gap_text": "15.87~16.36",
+          "tier": "C1",
+          "sub_module": "",
+          "amount": 0.0,
+          "industry_peers": [],
+          "note": "C1 · 严格首板 · 60 日位置比 0.920 · 换手 3.81% · 乖离 +4.57%",
+          "exit_rule": "T+2收盘卖，涨停顺延≤5次"
+        }
+      ]
+    }
+  ],
+  "fore_sealed_universe": {
+    "600241": {
+      "close": 7.63,
+      "close_cents": 763,
+      "name": "时代万恒"
+    },
+    "600654": {
+      "close": 3.23,
+      "close_cents": 323,
+      "name": "中安科"
+    },
+    "600665": {
+      "close": 3.07,
+      "close_cents": 307,
+      "name": "天地源"
+    },
+    "600850": {
+      "close": 16.95,
+      "close_cents": 1695,
+      "name": "电科数字"
+    },
+    "600881": {
+      "close": 1.3,
+      "close_cents": 130,
+      "name": "亚泰集团"
+    },
+    "601068": {
+      "close": 3.93,
+      "close_cents": 393,
+      "name": "中铝国际"
+    },
+    "601106": {
+      "close": 2.87,
+      "close_cents": 287,
+      "name": "中国一重"
+    },
+    "603026": {
+      "close": 48.35,
+      "close_cents": 4835,
+      "name": "石大胜华"
+    },
+    "603103": {
+      "close": 19.5,
+      "close_cents": 1950,
+      "name": "横店影视"
+    },
+    "603458": {
+      "close": 7.04,
+      "close_cents": 704,
+      "name": "勘设股份"
+    },
+    "603876": {
+      "close": 12.27,
+      "close_cents": 1227,
+      "name": "鼎胜新材"
+    },
+    "603906": {
+      "close": 17.05,
+      "close_cents": 1705,
+      "name": "龙蟠科技"
+    },
+    "605255": {
+      "close": 29.81,
+      "close_cents": 2981,
+      "name": "天普股份"
+    },
+    "605318": {
+      "close": 94.2,
+      "close_cents": 9420,
+      "name": "法狮龙"
+    },
+    "605366": {
+      "close": 7.99,
+      "close_cents": 799,
+      "name": "宏柏新材"
+    },
+    "000020": {
+      "close": 9.65,
+      "close_cents": 965,
+      "name": "深华发Ａ"
+    },
+    "000151": {
+      "close": 9.13,
+      "close_cents": 913,
+      "name": "中成股份"
+    },
+    "000402": {
+      "close": 1.85,
+      "close_cents": 185,
+      "name": "金融街"
+    },
+    "000590": {
+      "close": 8.07,
+      "close_cents": 807,
+      "name": "古汉医药"
+    },
+    "000688": {
+      "close": 19.7,
+      "close_cents": 1970,
+      "name": "国城矿业"
+    },
+    "000695": {
+      "close": 11.4,
+      "close_cents": 1140,
+      "name": "滨海能源"
+    },
+    "000717": {
+      "close": 1.87,
+      "close_cents": 187,
+      "name": "中南股份"
+    },
+    "000839": {
+      "close": 2.6,
+      "close_cents": 260,
+      "name": "国安股份"
+    },
+    "001257": {
+      "close": 18.93,
+      "close_cents": 1893,
+      "name": "盛龙股份"
+    },
+    "001306": {
+      "close": 71.28,
+      "close_cents": 7128,
+      "name": "夏厦精密"
+    },
+    "002105": {
+      "close": 5.05,
+      "close_cents": 505,
+      "name": "信隆健康"
+    },
+    "002116": {
+      "close": 6.68,
+      "close_cents": 668,
+      "name": "中国海诚"
+    },
+    "002221": {
+      "close": 2.95,
+      "close_cents": 295,
+      "name": "东华能源"
+    },
+    "002378": {
+      "close": 16.7,
+      "close_cents": 1670,
+      "name": "章源钨业"
+    },
+    "002439": {
+      "close": 21.3,
+      "close_cents": 2130,
+      "name": "启明星辰"
+    },
+    "002474": {
+      "close": 7.6,
+      "close_cents": 760,
+      "name": "榕基软件"
+    },
+    "002482": {
+      "close": 1.27,
+      "close_cents": 127,
+      "name": "广田集团"
+    },
+    "002543": {
+      "close": 6.57,
+      "close_cents": 657,
+      "name": "万和电气"
+    },
+    "002805": {
+      "close": 13.45,
+      "close_cents": 1345,
+      "name": "丰元股份"
+    },
+    "002812": {
+      "close": 43.29,
+      "close_cents": 4329,
+      "name": "恩捷股份"
+    },
+    "002912": {
+      "close": 28.44,
+      "close_cents": 2844,
+      "name": "中新赛克"
+    },
+    "002972": {
+      "close": 10.95,
+      "close_cents": 1095,
+      "name": "科安达"
+    },
+    "003029": {
+      "close": 28.56,
+      "close_cents": 2856,
+      "name": "吉大正元"
+    }
+  }
+}

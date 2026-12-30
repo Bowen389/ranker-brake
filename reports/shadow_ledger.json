@@ -2,25 +2,7 @@
   "schema": 1,
   "window": 10,
   "threshold_pct": 0.0,
-  "open_positions": [
-    {
-      "sig_date": "2026-12-28",
-      "buy_date": "2026-12-29",
-      "code": "000555",
-      "name": "神州信息",
-      "engine_key": "ortho.g3",
-      "lead_engine": "G3 单独运行",
-      "lead_source": "ortho",
-      "lead_family": "F_REBOUND",
-      "lead_family_cn": "强势反包",
-      "score": 88.0,
-      "close_sig": 14.14,
-      "buy_px": 14.04,
-      "gap_pct": -0.71,
-      "max_ext": 5,
-      "real_executed": false
-    }
-  ],
+  "open_positions": [],
   "closed_trades": [
     {
       "sig_date": "2026-07-31",
@@ -2289,7 +2271,25 @@
       "ext": 0,
       "ret_pct": -1.1,
       "real_executed": false
+    },
+    {
+      "sig_date": "2026-12-28",
+      "buy_date": "2026-12-29",
+      "sell_date": "2026-12-30",
+      "code": "000555",
+      "name": "神州信息",
+      "engine_key": "ortho.g3",
+      "lead_engine": "G3 单独运行",
+      "lead_source": "ortho",
+      "lead_family": "F_REBOUND",
+      "score": 88.0,
+      "gap_pct": -0.71,
+      "buy_px": 14.04,
+      "sell_px": 14.02,
+      "ext": 0,
+      "ret_pct": -0.44,
+      "real_executed": false
     }
   ],
-  "last_settled_date": "2026-12-29"
+  "last_settled_date": "2026-12-30"
 }
