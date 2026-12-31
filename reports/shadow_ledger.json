@@ -2,7 +2,42 @@
   "schema": 1,
   "window": 10,
   "threshold_pct": 0.0,
-  "open_positions": [],
+  "open_positions": [
+    {
+      "sig_date": "2026-12-30",
+      "buy_date": "2026-12-31",
+      "code": "002105",
+      "name": "信隆健康",
+      "engine_key": "ortho.fore",
+      "lead_engine": "FORE-CM2",
+      "lead_source": "ortho",
+      "lead_family": "F_LOW_FB",
+      "lead_family_cn": "低炸板首板",
+      "score": 92.4,
+      "close_sig": 5.05,
+      "buy_px": 4.81,
+      "gap_pct": -4.75,
+      "max_ext": 3,
+      "real_executed": false
+    },
+    {
+      "sig_date": "2026-12-30",
+      "buy_date": "2026-12-31",
+      "code": "603906",
+      "name": "龙蟠科技",
+      "engine_key": "ortho.g3",
+      "lead_engine": "G3 单独运行",
+      "lead_source": "ortho",
+      "lead_family": "F_REBOUND",
+      "lead_family_cn": "强势反包",
+      "score": 88.0,
+      "close_sig": 17.05,
+      "buy_px": 17.38,
+      "gap_pct": 1.94,
+      "max_ext": 5,
+      "real_executed": false
+    }
+  ],
   "closed_trades": [
     {
       "sig_date": "2026-07-31",
@@ -2291,5 +2326,5 @@
       "real_executed": false
     }
   ],
-  "last_settled_date": "2026-12-30"
+  "last_settled_date": "2026-12-31"
 }
