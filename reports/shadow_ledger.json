@@ -36,6 +36,40 @@
       "gap_pct": 1.94,
       "max_ext": 5,
       "real_executed": false
+    },
+    {
+      "sig_date": "2026-12-30",
+      "buy_date": "2026-12-31",
+      "code": "002543",
+      "name": "万和电气",
+      "engine_key": "ortho.fore",
+      "lead_engine": "FORE-CM2",
+      "lead_source": "ortho",
+      "lead_family": "F_LOW_FB",
+      "lead_family_cn": "低炸板首板",
+      "score": 89.6,
+      "close_sig": 6.57,
+      "buy_px": 6.27,
+      "gap_pct": -4.57,
+      "max_ext": 3,
+      "real_executed": false
+    },
+    {
+      "sig_date": "2026-12-30",
+      "buy_date": "2026-12-31",
+      "code": "002378",
+      "name": "章源钨业",
+      "engine_key": "ortho.b2",
+      "lead_engine": "23-B2+ 复权首板N1",
+      "lead_source": "ortho",
+      "lead_family": "F_LOW_N1",
+      "lead_family_cn": "低位首板N1",
+      "score": 85.6,
+      "close_sig": 16.7,
+      "buy_px": 16.89,
+      "gap_pct": 1.14,
+      "max_ext": 4,
+      "real_executed": false
     }
   ],
   "closed_trades": [

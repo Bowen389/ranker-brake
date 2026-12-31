@@ -2,9 +2,9 @@
   "schema": 1,
   "date": "2026-12-31",
   "next_session": "2027-01-04",
-  "generated_at": "2026-12-31T18:21:00+08:00",
-  "complete": false,
-  "ready_sources": 4,
+  "generated_at": "2027-01-01T01:30:35+08:00",
+  "complete": true,
+  "ready_sources": 5,
   "total_sources": 5,
   "sources": {
     "ortho": {
@@ -24,8 +24,8 @@
       "detail": "已就绪"
     },
     "top": {
-      "ok": false,
-      "detail": "未发布 reports/2026-12-31.json"
+      "ok": true,
+      "detail": "已就绪"
     }
   },
   "macro": {
@@ -232,8 +232,8 @@
     "needed_next_ret_pct": 24.71,
     "restart_hint": "下一笔虚拟平仓后将滑出 `2026-12-14 国芳集团 (+4.01%)`，剩余 9 笔累计 `-24.71%`，预计还需 **2~3 笔**正向虚拟平仓把均值拉回 ≥ 0% 后重启。"
   },
-  "open_shadow_count": 2,
-  "available_slots": 2,
+  "open_shadow_count": 4,
+  "available_slots": 0,
   "candidates": [
     {
       "code": "000158",
