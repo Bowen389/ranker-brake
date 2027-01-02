@@ -91,13 +91,14 @@ def run_close(date_arg: str | None, local_repos: Path | None, force: bool, out_d
 
     sources = {
         "ortho": F.load_ortho(signal_date, local_repos),
+        "meitian": F.load_meitian(signal_date, local_repos),
         "V1125": F.load_v1125(signal_date, local_repos),
         "alpha-quant-hub": F.load_hub(signal_date, local_repos),
         "daily-master-quant": F.load_dmq(signal_date, local_repos),
         "top": F.load_top_inst(signal_date, local_repos),
     }
     if all(not s.get("ok") for s in sources.values()):
-        print(f"[PENDING] 5 个上游仓库均尚未发布 {signal_date} 报告，暂不覆盖现有文件。")
+        print(f"[PENDING] 核心上游仓库 (ortho / meitian) 均尚未发布 {signal_date} 报告，暂不覆盖现有文件。")
         return 2
 
     plan = ENG.build_postclose_plan(signal_date, next_session, sources, brake, ledger.get("open_positions", []))

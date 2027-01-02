@@ -121,12 +121,18 @@ def load_ortho(date_iso: str, local_repos: Path | None = None) -> dict:
     data = json.loads(raw.decode("utf-8"))
     if data.get("date") != date_iso:
         return {"ok": False, "reason": f"日期不匹配 ({data.get('date')})"}
-    key_map = {"rl": "ortho.rl", "g3": "ortho.g3", "v3": "ortho.v3", "core": "ortho.core", "fb": "ortho.fb", "b2": "ortho.b2", "fore": "ortho.fore"}
-    engines_out, fore_univ = {}, {}
+    key_map = {
+        "rl": "ortho.rl", "g3": "ortho.g3", "v3": "ortho.v3", "core": "ortho.core",
+        "rebound_v2": "ortho.rebound_v2", "fb": "ortho.fb", "b2": "ortho.b2", "fore": "ortho.fore",
+    }
+    engines_out, fore_univ, market_meta = {}, {}, {}
     for sk, full_k in key_map.items():
         g = data.get("strategies", {}).get(sk, {})
+        if not g:
+            continue
         if sk == "fore":
             fore_univ = g.get("sealed_universe", {})
+            market_meta = g.get("market", {}) or {}
         cands = []
         for idx, x in enumerate(g.get("candidates", []), 1):
             code = clean_code(x.get("code"))
@@ -139,10 +145,101 @@ def load_ortho(date_iso: str, local_repos: Path | None = None) -> dict:
                 "low_cents": lo_c, "high_cents": hi_c, "gap_text": f"{lo_c/100:.2f}~{hi_c/100:.2f}",
                 "tier": str(x.get("tier", "")), "sub_module": str(x.get("sub_module", "")),
                 "amount": float(x.get("amount", 0) or 0), "industry_peers": x.get("industry_peers", []),
+                "post_score": int(x.get("post_score", 0) or 0),
+                "in_arm1": bool(x.get("in_arm1", False)), "in_arm2": bool(x.get("in_arm2", False)),
+                "industry": str(x.get("industry", "")),
                 "note": str(x.get("note", "")),
             })
         engines_out[full_k] = {"status": str(g.get("status", "未知")), "candidates": cands}
-    return {"ok": True, "next_session": data.get("next_session"), "engines": engines_out, "fore_sealed_universe": fore_univ}
+    return {
+        "ok": True, "next_session": data.get("next_session"),
+        "engines": engines_out, "fore_sealed_universe": fore_univ, "market": market_meta,
+    }
+
+
+def load_meitian(date_iso: str, local_repos: Path | None = None) -> dict:
+    """Load consolidated meitian daily JSON (机构净买精选/均衡 + FORE C+N7)."""
+    raw = _load_bytes("meitian", f"reports/{date_iso}.json", local_repos)
+    if not raw:
+        return {"ok": False, "reason": f"未发布 reports/{date_iso}.json"}
+    data = json.loads(raw.decode("utf-8"))
+    if data.get("date") != date_iso or data.get("error"):
+        return {"ok": False, "reason": f"日期不匹配或数据待核验 ({data.get('date')})"}
+    engines_out = {}
+
+    # 1. 机构净买精选/均衡 (n5 or guard)
+    inst_cands = []
+    seen_inst = set()
+    for idx, x in enumerate(data.get("opening_plan") or [], 1):
+        models = set(x.get("models") or [])
+        if not (models & {"n5", "guard"}):
+            continue
+        code = clean_code(x.get("code"))
+        if not code or code in seen_inst:
+            continue
+        seen_inst.add(code)
+        close = float(x.get("close", 0) or 0)
+        c_c = int(round(close * 100))
+        lo_c = int(x.get("min_fen") or (limit_down_cents(c_c, code) + 1))
+        hi_c = int(x.get("max_fen") or (limit_up_cents(c_c, code) - 1))
+        net_w = float(x.get("net", 0) or 0) / 10000.0
+        inst_cands.append({
+            "rank": len(inst_cands) + 1, "code": code, "name": str(x.get("name", code)),
+            "close": round(close, 2), "close_cents": c_c,
+            "low_cents": lo_c, "high_cents": hi_c, "gap_text": f"{lo_c/100:.2f}~{hi_c/100:.2f}",
+            "tier": str(x.get("tag", "")),
+            "note": f"meitian机构({x.get('tag','')}) 净买{net_w:,.0f}万",
+        })
+    engines_out["meitian.inst"] = {"status": "有候选" if inst_cands else "无候选", "candidates": inst_cands}
+
+    # 2. FORE C+N7
+    fore_obj = data.get("fore") or {}
+    cn7_cands = []
+    if not fore_obj.get("error"):
+        for x in fore_obj.get("candidates") or []:
+            bands = x.get("bands") or []
+            if not bands:
+                continue
+            code = clean_code(x.get("code"))
+            c_c = int(x.get("price", 0) or 0)
+            if not code or c_c <= 0:
+                continue
+            lo_c = min(int(b["min_fen"]) for b in bands)
+            hi_c = max(int(b["max_fen"]) for b in bands)
+            src = "+".join(b.get("source", "") for b in bands[:2])
+            cn7_cands.append({
+                "rank": len(cn7_cands) + 1, "code": code, "name": str(x.get("name", code)),
+                "close": round(c_c / 100.0, 2), "close_cents": c_c,
+                "low_cents": lo_c, "high_cents": hi_c, "gap_text": f"{lo_c/100:.2f}~{hi_c/100:.2f}",
+                "sub_module": "C" if x.get("C") else "N7",
+                "amount": float(x.get("amount", 0) or 0),
+                "note": f"FORE {src} · 额{float(x.get('amount',0))/1e8:.2f}亿 · 60日位{float(x.get('position',0)):.1f}%",
+            })
+    engines_out["meitian.fore_cn7"] = {"status": "有候选" if cn7_cands else "无候选", "candidates": cn7_cands}
+
+    # 3. 10cm 38-N3 机构零卖出 & 4. 20cm 机构零卖≥3000万 (from lhb_extra)
+    extra = data.get("lhb_extra") or {}
+    if not extra.get("error"):
+        for src_k, full_k in (("n3_38", "meitian.n3_38"), ("inst_20cm", "meitian.inst_20cm")):
+            rows_ex = []
+            for idx, x in enumerate(extra.get(src_k) or [], 1):
+                code = clean_code(x.get("code"))
+                close = float(x.get("close", 0) or 0)
+                if not code or close <= 0:
+                    continue
+                c_c = int(round(close * 100))
+                lo_c = int(x.get("min_fen") or (limit_down_cents(c_c, code) + 1))
+                hi_c = int(x.get("max_fen") or (limit_up_cents(c_c, code) - 1))
+                net_w = float(x.get("inst_net", 0) or 0) / 10000.0
+                rows_ex.append({
+                    "rank": idx, "code": code, "name": str(x.get("name", code)),
+                    "close": round(close, 2), "close_cents": c_c,
+                    "low_cents": lo_c, "high_cents": hi_c, "gap_text": f"{lo_c/100:.2f}~{hi_c/100:.2f}",
+                    "n3_tag": str(x.get("n3_tag", "")),
+                    "note": f"{x.get('n3_tag','')} · 机构净买{net_w:,.0f}万",
+                })
+            engines_out[full_k] = {"status": "有候选" if rows_ex else "无候选", "candidates": rows_ex}
+    return {"ok": True, "next_session": data.get("next_session"), "engines": engines_out}
 
 
 def load_v1125(date_iso: str, local_repos: Path | None = None) -> dict:

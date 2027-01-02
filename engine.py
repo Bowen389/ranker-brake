@@ -13,13 +13,14 @@ import fetchers as F
 CN = ZoneInfo("Asia/Shanghai")
 
 
-def determine_regime(v1125_res: dict, hub_res: dict) -> dict:
+def determine_regime(v1125_res: dict, hub_res: dict, ortho_res: dict | None = None) -> dict:
+    omkt = (ortho_res or {}).get("market", {}) if (ortho_res or {}).get("ok") else {}
     mkt = v1125_res.get("market", {}) if v1125_res.get("ok") else {}
     gates = hub_res.get("gates", {}) if hub_res.get("ok") else {}
-    hs_c = mkt.get("csi300_close", gates.get("hs300_close"))
-    hs_ma20 = mkt.get("csi300_ma20", gates.get("hs300_ma20"))
-    zz_c = mkt.get("csi1000_close", gates.get("zz1000_close"))
-    zz_ma20 = mkt.get("csi1000_ma20", gates.get("zz1000_ma20"))
+    hs_c = omkt.get("hs300_close", mkt.get("csi300_close", gates.get("hs300_close")))
+    hs_ma20 = omkt.get("hs300_ma20", mkt.get("csi300_ma20", gates.get("hs300_ma20")))
+    zz_c = omkt.get("zz1000_close", mkt.get("csi1000_close", gates.get("zz1000_close")))
+    zz_ma20 = omkt.get("zz1000_ma20", mkt.get("csi1000_ma20", gates.get("zz1000_ma20")))
 
     hs_ok = bool(hs_c is not None and hs_ma20 is not None and float(hs_c) >= float(hs_ma20))
     zz_ok = bool(zz_c is not None and zz_ma20 is not None and float(zz_c) >= float(zz_ma20))
@@ -59,7 +60,7 @@ def _cand_score(ek: str, cand: dict, regime: str) -> float:
 
 def build_postclose_plan(date_iso: str, next_session: str | None, sources: dict[str, dict], brake: dict, open_positions: list[dict]) -> dict:
     """Build post-close S-tier watchlist (score >= 82) paired with live Temperature Brake status."""
-    macro = determine_regime(sources["V1125"], sources["alpha-quant-hub"])
+    macro = determine_regime(sources.get("V1125", {}), sources.get("alpha-quant-hub", {}), sources.get("ortho", {}))
     regime = macro["regime"]
 
     engine_data: dict[str, dict] = {}
@@ -67,8 +68,9 @@ def build_postclose_plan(date_iso: str, next_session: str | None, sources: dict[
         if res.get("ok"):
             engine_data.update(res.get("engines", {}))
 
-    u1_scores = sources["alpha-quant-hub"].get("u1_scores", {}) if sources["alpha-quant-hub"].get("ok") else {}
-    ind_map = sources["alpha-quant-hub"].get("ind_map", {}) if sources["alpha-quant-hub"].get("ok") else {}
+    hub = sources.get("alpha-quant-hub", {})
+    u1_scores = hub.get("u1_scores", {}) if hub.get("ok") else {}
+    ind_map = hub.get("ind_map", {}) if hub.get("ok") else {}
 
     # Count open shadow positions per engine to respect per-engine max_slots (e.g. G3 <= 1!)
     open_by_engine: dict[str, int] = defaultdict(int)
@@ -171,21 +173,24 @@ def build_postclose_plan(date_iso: str, next_session: str | None, sources: dict[
     s_tier_candidates.sort(key=lambda x: (-x["score"], -x["n_families"], x["code"]))
 
     ready_cnt = sum(1 for r in sources.values() if r.get("ok"))
+    core_ready = all(sources.get(k, {}).get("ok") for k in cfg.CORE_SOURCES)
     return {
         "schema": 1,
         "date": date_iso,
         "next_session": next_session,
         "generated_at": dt.datetime.now(CN).isoformat(timespec="seconds"),
-        "complete": ready_cnt == len(sources),
+        "complete": core_ready,
+        "core_ready": sum(1 for k in cfg.CORE_SOURCES if sources.get(k, {}).get("ok")),
+        "core_total": len(cfg.CORE_SOURCES),
         "ready_sources": ready_cnt,
         "total_sources": len(sources),
-        "sources": {k: {"ok": bool(v.get("ok")), "detail": "已就绪" if v.get("ok") else v.get("reason", "待发布")} for k, v in sources.items()},
+        "sources": {k: {"ok": bool(v.get("ok")), "detail": "已就绪" if v.get("ok") else ("可选旧仓未发布" if k in cfg.LEGACY_OPTIONAL_SOURCES else v.get("reason", "待发布"))} for k, v in sources.items()},
         "macro": macro,
         "brake": brake,
         "open_shadow_count": len(open_positions),
         "available_slots": max(0, cfg.MAX_CONCURRENT_SLOTS - len(open_positions)),
         "candidates": s_tier_candidates,
-        "fore_sealed_universe": sources["ortho"].get("fore_sealed_universe", {}) if sources["ortho"].get("ok") else {},
+        "fore_sealed_universe": sources.get("ortho", {}).get("fore_sealed_universe", {}) if sources.get("ortho", {}).get("ok") else {},
     }
 
 

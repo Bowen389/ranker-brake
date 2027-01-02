@@ -22,6 +22,10 @@ MAX_PER_FAMILY_PER_DAY = 1  # G1: strict 1-per-family/day
 BRAKE_WINDOW = 10           # Trailing 10 closed shadow trades
 BRAKE_THRESHOLD_PCT = 0.0   # < 0.0% => SLEEP; >= 0.0% => OPEN
 
+# Core consolidated sources (system is complete when these 2 are ready; legacy repos are optional)
+CORE_SOURCES = ("ortho", "meitian")
+LEGACY_OPTIONAL_SOURCES = ("V1125", "alpha-quant-hub", "daily-master-quant", "top")
+
 # Realistic round-trip friction: buy 10bp slip + 2.5bp comm + 0.1bp transfer; sell +5bp stamp
 BUY_COST_MULT = 1.0 + 0.001 + 0.00026
 SELL_COST_MULT = 1.0 - 0.001 - 0.00076
@@ -69,13 +73,53 @@ ENGINES: dict[str, EngineSpec] = {
         max_daily=2, max_slots=5, max_ext=3,
         exit_rule="T+2收盘卖，涨停顺延≤3次",
     ),
+    "ortho.rebound_v2": EngineSpec(
+        key="ortho.rebound_v2", name="Rebound-S+ v2", source="ortho",
+        family="F_REBOUND", family_cn="强势反包", board="10cm",
+        base_score=88.0,
+        regime_adj={"R1_BULL": +2, "R2_LARGE": 0, "R3_SMALL": +2, "R4_BEAR": +2},
+        max_daily=2, max_slots=4, max_ext=5,
+        exit_rule="T+2收盘卖，涨停顺延≤5次；T+1较开盘浮亏≥5%次日开盘止损",
+    ),
+    "meitian.fore_cn7": EngineSpec(
+        key="meitian.fore_cn7", name="FORE C+N7", source="meitian",
+        family="F_LOW_FB", family_cn="低炸板首板", board="10cm",
+        base_score=88.0,
+        regime_adj={"R1_BULL": 0, "R2_LARGE": 0, "R3_SMALL": +2, "R4_BEAR": +4},
+        max_daily=2, max_slots=3, max_ext=3,
+        exit_rule="T+2收盘卖（C优先，N7低位补位）",
+    ),
+    "meitian.inst": EngineSpec(
+        key="meitian.inst", name="机构净买精选", source="meitian",
+        family="F_LHB_INST", family_cn="龙虎榜机构", board="10cm",
+        base_score=86.0,
+        regime_adj={"R1_BULL": +2, "R2_LARGE": -2, "R3_SMALL": +2, "R4_BEAR": 0},
+        max_daily=2, max_slots=5, max_ext=0,
+        exit_rule="T+2收盘卖（跌停/停牌顺延）",
+    ),
+    "meitian.n3_38": EngineSpec(
+        key="meitian.n3_38", name="38-N3 机构零卖出 (10cm)", source="meitian",
+        family="F_LHB_INST", family_cn="龙虎榜机构", board="10cm",
+        base_score=86.0,
+        regime_adj={"R1_BULL": 0, "R2_LARGE": -4, "R3_SMALL": +4, "R4_BEAR": +2},
+        max_daily=2, max_slots=2, max_ext=3,
+        exit_rule="T+2收盘卖，涨停顺延≤3次",
+    ),
+    "meitian.inst_20cm": EngineSpec(
+        key="meitian.inst_20cm", name="20cm 机构零卖≥5000万", source="meitian",
+        family="F_LHB_20CM", family_cn="20cm龙虎榜", board="20cm",
+        base_score=85.0,
+        regime_adj={"R1_BULL": +3, "R2_LARGE": -2, "R3_SMALL": +2, "R4_BEAR": -8},
+        max_daily=1, max_slots=2, max_ext=3,
+        exit_rule="T+2收盘卖涨停顺延≤3次；T+1较开盘浮亏≥5%次日开盘止损（建议半仓）",
+    ),
     "ortho.g3": EngineSpec(
         key="ortho.g3", name="G3 单独运行", source="ortho",
         family="F_REBOUND", family_cn="强势反包", board="10cm",
         base_score=86.0,
         regime_adj={"R1_BULL": 0, "R2_LARGE": 0, "R3_SMALL": 0, "R4_BEAR": +2},
         max_daily=1, max_slots=1, max_ext=5,
-        exit_rule="T+2收盘卖，涨停顺延≤5次（本引擎最多在持1只）",
+        exit_rule="T+2收盘卖涨停顺延≤5次；T+1较开盘浮亏≥7%次日开盘止损（本引擎最多在持1只）",
     ),
     "dmq.n3_38": EngineSpec(
         key="dmq.n3_38", name="38-N3 零卖出机构", source="daily-master-quant",

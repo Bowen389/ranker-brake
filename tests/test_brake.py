@@ -123,6 +123,64 @@ class TestRankerBrake(unittest.TestCase):
         md = RP.render_open_md(res)
         self.assertIn("同日同族限制（G1）", md)
 
+    def test_two_core_repo_standalone_mode(self):
+        """Verify ranker-brake marks complete with ONLY ortho + meitian (zero dependency on retired legacy repos)."""
+        sources = {
+            "ortho": {
+                "ok": True,
+                "market": {"hs300_close": 4000.0, "hs300_ma20": 3950.0, "zz1000_close": 6100.0, "zz1000_ma20": 6000.0},
+                "fore_sealed_universe": {},
+                "engines": {
+                    "ortho.rebound_v2": {
+                        "status": "有候选",
+                        "candidates": [{
+                            "rank": 1, "code": "600001", "name": "示例反包", "close": 10.0, "close_cents": 1000,
+                            "low_cents": 950, "high_cents": 1060, "gap_text": "9.50~10.60", "note": "Arm1 60分",
+                        }],
+                    }
+                },
+            },
+            "meitian": {
+                "ok": True,
+                "engines": {
+                    "meitian.inst": {
+                        "status": "有候选",
+                        "candidates": [{
+                            "rank": 1, "code": "000001", "name": "示例机构", "close": 12.0, "close_cents": 1200,
+                            "low_cents": 1164, "high_cents": 1199, "gap_text": "11.64~11.99", "note": "meitian机构",
+                        }],
+                    },
+                    "meitian.n3_38": {
+                        "status": "有候选",
+                        "candidates": [{
+                            "rank": 1, "code": "600519", "name": "示例零卖", "close": 20.0, "close_cents": 2000,
+                            "low_cents": 1801, "high_cents": 2199, "gap_text": "18.01~21.99", "note": "N3单席零卖",
+                        }],
+                    },
+                    "meitian.inst_20cm": {
+                        "status": "有候选",
+                        "candidates": [{
+                            "rank": 1, "code": "300750", "name": "示例20cm", "close": 50.0, "close_cents": 5000,
+                            "low_cents": 4750, "high_cents": 5999, "gap_text": "47.50~59.99", "note": "20cm零卖5500万",
+                        }],
+                    },
+                },
+            },
+            "V1125": {"ok": False, "reason": "retired"},
+            "alpha-quant-hub": {"ok": False, "reason": "retired"},
+            "daily-master-quant": {"ok": False, "reason": "retired"},
+            "top": {"ok": False, "reason": "retired"},
+        }
+        brake = {"status": "OPEN", "is_sleeping": False, "avg_ret_pct": 1.5, "win_rate_pct": 60.0, "count": 10, "restart_hint": "ok"}
+        plan = ENG.build_postclose_plan("2026-12-31", "2027-01-04", sources, brake, [])
+        self.assertTrue(plan["complete"])
+        self.assertEqual(plan["macro"]["regime"], "R1_BULL")
+        self.assertEqual(len(plan["candidates"]), 4)
+        self.assertEqual(plan["candidates"][0]["lead_engine"], "ortho.rebound_v2")
+        lead_keys = {c["lead_engine"] for c in plan["candidates"]}
+        self.assertIn("meitian.n3_38", lead_keys)
+        self.assertIn("meitian.inst_20cm", lead_keys)
+
 
 if __name__ == "__main__":
     unittest.main()
